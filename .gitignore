@@ -1,0 +1,22 @@
+# Python / MicroPython 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 一键导出的 TF 卡打包目录（运行 python src/export_sd.py 可随时重新生成）
+dist/
+
+# LaTeX 编译临时文件（保留 .tex 与最终 .pdf）
+docs/latex/*.aux
+docs/latex/*.log
+docs/latex/*.out
+docs/latex/*.toc
+docs/latex/*.fls
+docs/latex/*.fdb_latexmk
+docs/latex/*.synctex.gz
+
+# 编辑器与系统临时文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

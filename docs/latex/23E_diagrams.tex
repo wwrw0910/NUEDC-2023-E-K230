@@ -1,0 +1,242 @@
+% !TeX program = xelatex
+% ==============================================================================
+% 2023 年全国大学生电子设计竞赛 E 题（CanMV-K230 方案）高清矢量插图 LaTeX TikZ 源码
+%
+% 【如何编译？（适合插入毕业设计论文，无限放大不失真）】
+% 方式 1（本地 TeX Live / MiKTeX）：
+%     在命令行进入 docs/latex/ 目录后运行：
+%     xelatex 23E_diagrams.tex
+%     将生成 5 页高清矢量 PDF（23E_diagrams.pdf），也可直接复制其中任意
+%     \begin{tikzpicture}...\end{tikzpicture} 嵌入你的论文正文中！
+%
+% 方式 2（Overleaf 在线免安装编译）：
+%     新建空白项目 -> 将本文件上传 -> 左上角 Menu 中把 Compiler 改为 XeLaTeX -> Recompile
+% ==============================================================================
+\documentclass[tikz, border=12pt]{standalone}
+\usepackage{ctex}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta, positioning, shapes.geometric, calc, fit, backgrounds}
+
+\tikzset{
+    >=Stealth,
+    block/.style={rectangle, rounded corners=5pt, draw=#1!70!black, fill=#1!8, thick, align=center, inner sep=7pt, font=\small},
+    pinbox/.style={rectangle, rounded corners=2pt, draw=#1!60!black, fill=#1!12, thin, align=center, minimum width=1.15cm, minimum height=0.52cm, font=\scriptsize\ttfamily},
+    titletxt/.style={font=\normalsize\bfseries},
+    note/.style={font=\footnotesize, text=black!70}
+}
+
+\begin{document}
+
+% ==============================================================================
+% 图 1：保姆级硬件接线全景与强弱电隔离图
+% ==============================================================================
+\begin{tikzpicture}[node distance=1.2cm]
+    \node[titletxt] at (6.5, 8.6) {2023 电赛 E 题（CanMV-K230）硬件接线与强弱电隔离图};
+
+    % 12V 主电源
+    \node[block=red, minimum width=6.0cm] (pwr) at (6.5, 7.6)
+        {\textbf{12V 锂电池 / 12V 5A 稳压电源}\\ \scriptsize 正极 (+) 红线 \quad|\quad 负极 (-) 黑线（全系统共地基准）};
+
+    % 电源母线坐标
+    \coordinate (bus12) at (6.5, 6.75);
+    \coordinate (busgnd) at (6.5, 6.45);
+    \draw[red!80!black, ultra thick] ($(pwr.south)-(0.8,0)$) -- (5.7, 6.75);
+    \draw[red!80!black, ultra thick] (1.6, 6.75) -- (11.2, 6.75) node[midway, above, font=\scriptsize\bfseries, text=red!80!black]{12V+ 主供电母线};
+    \draw[black!85, ultra thick] ($(pwr.south)+(0.8,0)$) -- (7.3, 6.45);
+    \draw[black!85, ultra thick] (2.4, 6.45) -- (11.8, 6.45) node[midway, below, font=\scriptsize\bfseries]{GND 主地线母线（所有设备必须共地）};
+
+    % 第二排：电机 X、电机 Y、DC-DC
+    \node[block=blue, minimum width=3.8cm, minimum height=1.7cm] (mx) at (2.0, 5.0) {};
+    \node[font=\small\bfseries, text=blue!70!black] at (2.0, 5.55) {X 轴 Emm42\_V5.0};
+    \node[font=\scriptsize, text=blue!60!black] at (2.0, 5.2) {偏航 Yaw | Addr=1 | 115200};
+    \node[pinbox=blue] (mxtx) at (1.0, 4.45) {TX};
+    \node[pinbox=orange] (mxrx) at (2.25, 4.45) {RX};
+    \node[pinbox=gray] (mxgnd) at (3.4, 4.45) {GND};
+
+    \node[block=blue, minimum width=3.8cm, minimum height=1.7cm] (my) at (6.5, 5.0) {};
+    \node[font=\small\bfseries, text=blue!70!black] at (6.5, 5.55) {Y 轴 Emm42\_V5.0};
+    \node[font=\scriptsize, text=blue!60!black] at (6.5, 5.2) {俯仰 Pitch | Addr=2 | 115200};
+    \node[pinbox=blue] (mytx) at (5.5, 4.45) {TX};
+    \node[pinbox=orange] (myrx) at (6.75, 4.45) {RX};
+    \node[pinbox=gray] (mygnd) at (7.9, 4.45) {GND};
+
+    \node[block=orange, minimum width=4.0cm, minimum height=1.7cm] (dcdc) at (11.2, 5.0) {};
+    \node[font=\small\bfseries, text=orange!80!black] at (11.2, 5.55) {DC-DC 降压 (12V$\to$5V)};
+    \node[font=\scriptsize\bfseries, text=red!75!black] at (11.2, 5.2) {先空载测准 5.0V 再接 K230};
+    \node[pinbox=orange] (d5v) at (10.3, 4.45) {5V OUT};
+    \node[pinbox=gray] (dgnd) at (11.9, 4.45) {GND};
+
+    % 12V 与 GND 连入第二排
+    \draw[red!80!black, thick, ->] (1.6, 6.75) -- (1.6, 5.85);
+    \draw[black!85, thick, ->] (2.4, 6.45) -- (2.4, 5.85);
+    \draw[red!80!black, thick, ->] (6.1, 6.75) -- (6.1, 5.85);
+    \draw[black!85, thick, ->] (6.9, 6.45) -- (6.9, 5.85);
+    \draw[red!80!black, thick, ->] (10.8, 6.75) -- (10.8, 5.85);
+    \draw[black!85, thick, ->] (11.6, 6.45) -- (11.6, 5.85);
+
+    % 激光模组
+    \node[block=green, minimum width=3.4cm] (laser) at (11.5, 2.75)
+        {\textbf{5mW 激光模组（红/绿）}\\ \scriptsize 经开关直连 5V/GND\\ \scriptsize \textcolor{red!80!black}{禁止直接挂 GPIO！}};
+    \draw[orange!85!black, thick, ->] (d5v.south) |- (9.4, 3.6) -| (10.7, 3.35);
+    \draw[black!85, thick, ->] (dgnd.south) -- (11.9, 3.35);
+
+    % CanMV-K230 主控
+    \node[rectangle, rounded corners=6pt, draw=black!85, fill=white, ultra thick, minimum width=9.6cm, minimum height=2.2cm] (k230) at (4.9, 2.2) {};
+    \node[font=\small\bfseries] at (4.9, 2.2) {CanMV-K230 主控开发板（IO 电平 3.3V，串口必须 TX$\leftrightarrow$RX 交叉连接）};
+
+    \node[pinbox=blue] (k_rx2) at (1.0, 3.0) {GPIO12 RX2};
+    \node[pinbox=orange] (k_tx2) at (2.25, 3.0) {GPIO11 TX2};
+    \node[pinbox=gray] (k_g1) at (3.4, 3.0) {GND};
+
+    \node[pinbox=blue] (k_rx1) at (5.5, 3.0) {GPIO4 RX1};
+    \node[pinbox=orange] (k_tx1) at (6.75, 3.0) {GPIO3 TX1};
+    \node[pinbox=gray] (k_g2) at (7.9, 3.0) {GND};
+
+    \node[pinbox=orange] (k_5v) at (9.0, 3.0) {5V};
+
+    % 交叉串口线
+    \draw[blue!80!black, thick, ->] (mxtx.south) -- (k_rx2.north) node[midway, left, font=\tiny]{TX$\to$RX};
+    \draw[orange!85!black, thick, ->] (k_tx2.north) -- (mxrx.south) node[midway, right, font=\tiny]{TX$\to$RX};
+    \draw[black!75, thick] (mxgnd.south) -- (k_g1.north);
+
+    \draw[blue!80!black, thick, ->] (mytx.south) -- (k_rx1.north) node[midway, left, font=\tiny]{TX$\to$RX};
+    \draw[orange!85!black, thick, ->] (k_tx1.north) -- (myrx.south) node[midway, right, font=\tiny]{TX$\to$RX};
+    \draw[black!75, thick] (mygnd.south) -- (k_g2.north);
+
+    \draw[orange!85!black, thick, ->] (9.4, 3.6) -| (k_5v.north);
+
+    % 底部外设
+    \node[pinbox=violet, minimum width=1.6cm] (p_k1) at (1.3, 1.35) {GPIO21};
+    \node[pinbox=red, minimum width=1.6cm] (p_k2) at (3.7, 1.35) {GPIO22};
+    \node[pinbox=green, minimum width=1.6cm] (p_led) at (6.1, 1.35) {GPIO52};
+    \node[pinbox=yellow!80!orange, minimum width=1.8cm] (p_buz) at (8.5, 1.35) {GPIO42};
+
+    \node[block=violet, minimum width=2.1cm] (b1) at (1.3, 0.1) {\textbf{启动键}\\ \scriptsize 接 GND};
+    \node[block=red, minimum width=2.1cm] (b2) at (3.7, 0.1) {\textbf{切换/急停键}\\ \scriptsize 接 GND};
+    \node[block=green, minimum width=2.1cm] (b3) at (6.1, 0.1) {\textbf{LED 指示灯}\\ \scriptsize 串 330$\Omega$};
+    \node[block=yellow!80!orange, minimum width=2.3cm] (b4) at (8.5, 0.1) {\textbf{有源蜂鸣器}\\ \scriptsize 仅绿光系统};
+
+    \draw[thick, ->] (p_k1.south) -- (b1.north);
+    \draw[thick, ->] (p_k2.south) -- (b2.north);
+    \draw[thick, ->] (p_led.south) -- (b3.north);
+    \draw[thick, ->] (p_buz.south) -- (b4.north);
+\end{tikzpicture}
+
+% ==============================================================================
+% 图 2：1 米标准测试场地平面尺寸图
+% ==============================================================================
+\begin{tikzpicture}
+    \node[titletxt] at (0, 5.7) {2023 电赛 E 题：1 米标准测试场地尺寸与绿光放置线段示意图};
+
+    % 白屏
+    \draw[thick, fill=white] (-4.5, 1.6) rectangle (4.5, 5.1);
+    \node[font=\small\bfseries] at (0, 4.8) {白色哑光屏幕（有效区域 $> 0.6\,\text{m} \times 0.6\,\text{m}$，无电子元件）};
+
+    % 0.5m 正方形
+    \draw[dashed, gray!80!black, thick] (-1.9, 1.9) rectangle (1.9, 4.4);
+    \node[font=\footnotesize, text=black!75] at (0, 4.2) {$0.5\,\text{m} \times 0.5\,\text{m}$ 铅笔正方形（线宽 $\le 1\,\text{mm}$）};
+
+    % 原点
+    \draw[thick] (-0.18, 3.15) -- (0.18, 3.15) (0, 2.97) -- (0, 3.33);
+    \node[font=\scriptsize] at (0, 2.75) {原点 $(0,0)$};
+
+    % 倾斜 A4 靶纸
+    \draw[line width=2.5pt, fill=white, rotate around={-18:(1.0,3.2)}] (0.4, 2.55) rectangle (1.6, 3.9);
+    \node[font=\scriptsize\bfseries] at (1.0, 3.2) {A4靶纸};
+
+    % 红绿光斑
+    \fill[red] (0.85, 3.85) circle (3pt);
+    \fill[green!70!black] (0.72, 3.72) circle (3pt);
+
+    % 距离 L = 1.00 m
+    \draw[<->, blue!80!black, very thick] (0, 1.55) -- (0, -0.3) node[midway, fill=white, font=\small\bfseries]{$L = 1.00\,\text{m}$};
+
+    % 红光云台
+    \node[block=red, minimum width=2.0cm] (rg) at (0, -0.8) {\textbf{红光云台}\\ \scriptsize 正对原点};
+
+    % 绿光放置线段
+    \draw[green!65!black, line width=3pt] (-5.5, -0.8) -- (-2.0, -0.8);
+    \draw[green!65!black, thick] (-5.5, -1.0) -- (-5.5, -0.6) (-2.0, -1.0) -- (-2.0, -0.6);
+    \node[font=\footnotesize\bfseries, text=green!55!black] at (-3.75, -0.4) {左侧放置线段 ($0.4\text{m} < d < 1.0\text{m}$)};
+    \node[block=green] (ggL) at (-3.75, -1.65) {\textbf{绿光云台(示例)}};
+
+    \draw[green!65!black, line width=3pt] (2.0, -0.8) -- (5.5, -0.8);
+    \draw[green!65!black, thick] (2.0, -1.0) -- (2.0, -0.6) (5.5, -1.0) -- (5.5, -0.6);
+    \node[font=\footnotesize\bfseries, text=green!55!black] at (3.75, -0.4) {右侧放置线段 ($0.4\text{m} < d < 1.0\text{m}$)};
+    \node[block=green] (ggR) at (3.75, -1.65) {\textbf{绿光云台(示例)}};
+
+    % 激光射线
+    \draw[red!80!black, dashed, thick, ->] (rg.north) -- (0.85, 3.8);
+    \draw[green!70!black, dashed, thick, ->] (ggR.north) -- (0.76, 3.68);
+\end{tikzpicture}
+
+% ==============================================================================
+% 图 3：极角顺时针角点排序示意图
+% ==============================================================================
+\begin{tikzpicture}
+    \node[titletxt] at (2.8, 3.8) {A4 靶纸角点极角顺时针排序原理（图像坐标系 $+u$ 向右、$+v$ 向下）};
+    \draw[->, thick] (0, 3.2) -- (1.6, 3.2) node[right]{$+u$};
+    \draw[->, thick] (0, 3.2) -- (0, 1.8) node[below]{$+v$};
+
+    \coordinate (C) at (2.8, 1.6);
+    \coordinate (P0) at (1.5, 2.5);
+    \coordinate (P1) at (4.0, 2.9);
+    \coordinate (P2) at (4.1, 0.7);
+    \coordinate (P3) at (1.6, 0.3);
+
+    \filldraw[fill=blue!5, draw=black, ultra thick] (P0) -- (P1) -- (P2) -- (P3) -- cycle;
+    \draw[dashed, gray] (C) -- (P0) (C) -- (P1) (C) -- (P2) (C) -- (P3);
+    \fill[blue] (C) circle (2.5pt) node[below=4pt, font=\scriptsize]{$(x_c, y_c)$};
+
+    \foreach \p/\lbl/\pos in {
+        P0/{$P_0$(左上): $\theta\approx -135^\circ$}/above left,
+        P1/{$P_1$(右上): $\theta\approx -45^\circ$}/above right,
+        P2/{$P_2$(右下): $\theta\approx +45^\circ$}/below right,
+        P3/{$P_3$(左下): $\theta\approx +135^\circ$}/below left
+    }{
+        \fill[green!65!black] (\p) circle (3.5pt) node[\pos, font=\footnotesize]{\lbl};
+    }
+
+    \draw[->, red!80!black, very thick] (P0) -- ($(P0)!0.6!(P1)$);
+    \draw[->, red!80!black, very thick] (P1) -- ($(P1)!0.6!(P2)$);
+    \draw[->, red!80!black, very thick] (P2) -- ($(P2)!0.6!(P3)$);
+    \draw[->, red!80!black, very thick] (P3) -- ($(P3)!0.6!(P0)$);
+    \node[font=\small\bfseries, text=red!75!black] at (2.8, -0.55) {按 $\theta_i = \operatorname{atan2}(v_i - y_c,\ u_i - x_c)$ 升序排列即得顺时针};
+\end{tikzpicture}
+
+% ==============================================================================
+% 图 4：三维云台逆运动学三角函数几何图
+% ==============================================================================
+\begin{tikzpicture}
+    \node[titletxt] at (4.5, 4.3) {二维云台三维空间几何逆解（屏幕坐标 $(X,Y) \to$ 电机角度 $\alpha, \beta$）};
+
+    \coordinate (O) at (0, 1.0);
+    \coordinate (S) at (6.5, 1.5);
+    \coordinate (P) at (7.8, 0.8);
+    \coordinate (T) at (7.8, 3.0);
+
+    % 屏幕面
+    \draw[thick, fill=white] (5.2, 0.2) -- (8.8, -0.3) -- (8.8, 3.6) -- (5.2, 4.0) -- cycle;
+    \node[font=\footnotesize\bfseries] at (7.0, 3.5) {1m 白屏平面};
+
+    % 三角连线
+    \draw[very thick] (O) -- (S) node[midway, above, sloped, font=\small]{$L = 1.00\,\text{m}$};
+    \draw[very thick, blue!80!black] (S) -- (P) node[midway, below right, font=\small]{$X$};
+    \draw[dashed, thick, blue!80!black] (O) -- (P) node[midway, below, sloped, font=\footnotesize]{$\sqrt{X^2 + L^2}$};
+    \draw[very thick, green!65!black] (P) -- (T) node[midway, right, font=\small]{$Y$};
+    \draw[very thick, red!80!black, ->] (O) -- (T) node[midway, above, sloped, font=\small]{实际激光束};
+
+    \fill (O) circle (3pt) node[below left]{云台中心 $O$};
+    \fill[gray] (S) circle (2.5pt) node[above left, font=\scriptsize]{原点 $(0,0)$};
+    \fill[blue] (P) circle (2.5pt) node[below right, font=\scriptsize]{$(X, 0)$};
+    \fill[red] (T) circle (3pt) node[above right, font=\scriptsize]{目标 $(X, Y)$};
+
+    % 角度弧线
+    \draw[blue, thick] (1.6, 1.12) arc (4.4:-1.5:1.6) node[right, font=\small]{$\alpha$};
+    \draw[red, thick] (1.3, 0.96) arc (-1.5:14.3:1.3) node[above right, font=\small]{$\beta$};
+
+    \node[block=gray, align=left, font=\small] at (2.3, -0.45)
+        {$\alpha = \operatorname{atan2}(X, L)$\\ $\beta = \operatorname{atan2}(Y, \sqrt{X^2 + L^2})$};
+\end{tikzpicture}
+
+\end{document}

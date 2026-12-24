@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="440" viewBox="0 0 1220 440">
+  <defs>
+  <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/></marker>
+  <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
+  <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#2563eb"/></marker>
+  <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#16a34a"/></marker>
+  <marker id="arrow-orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ea580c"/></marker>
+  <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/></marker>
+  <marker id="arrow-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1220" height="440" fill="#f8fafc"/>
+  <text x="610" y="32" font-size="20" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">零基础 0→1 通关调试路线图（切勿跳过测试直接烧整机代码！）</text>
+  <rect x="55" y="75" width="335" height="130" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2.2"/>
+  <rect x="55" y="75" width="335" height="34" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="222" y="92" font-size="14" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">Stage 1 · 单外设测试</text>
+  <text x="222" y="141" font-size="12.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#7c3aed" text-anchor="middle" dominant-baseline="middle">test1_key_led_buzzer.py</text>
+  <text x="222" y="173" font-size="12" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#334155" text-anchor="middle" dominant-baseline="middle">验证按键 / LED / 蜂鸣器</text>
+  <line x1="390" y1="140" x2="450" y2="140" stroke="#475569" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow-gray)"/>
+  <rect x="450" y="75" width="335" height="130" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2.2"/>
+  <rect x="450" y="75" width="335" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="617" y="92" font-size="14" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">Stage 2 · 电机串口测试</text>
+  <text x="617" y="141" font-size="12.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#2563eb" text-anchor="middle" dominant-baseline="middle">test2_emm_v5_motor.py</text>
+  <text x="617" y="173" font-size="12" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#334155" text-anchor="middle" dominant-baseline="middle">验证转向与 ±5° 精准定位</text>
+  <line x1="785" y1="140" x2="845" y2="140" stroke="#475569" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow-gray)"/>
+  <rect x="845" y="75" width="335" height="130" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="2.2"/>
+  <rect x="845" y="75" width="335" height="34" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="1012" y="92" font-size="14" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">Stage 3 · 激光低曝光阈值</text>
+  <text x="1012" y="141" font-size="12.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#d97706" text-anchor="middle" dominant-baseline="middle">test3_camera_laser_blob.py</text>
+  <text x="1012" y="173" font-size="12" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#334155" text-anchor="middle" dominant-baseline="middle">调低曝光拾取红/绿 LAB 阈值</text>
+  <polyline points="1012,205 1012,230 222,230 222,255" fill="none" stroke="#475569" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow-gray)"/>
+  <rect x="55" y="255" width="335" height="130" rx="10" fill="#ffffff" stroke="#ea580c" stroke-width="2.2"/>
+  <rect x="55" y="255" width="335" height="34" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="222" y="272" font-size="14" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">Stage 4 · A4 极角排序</text>
+  <text x="222" y="321" font-size="12.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#ea580c" text-anchor="middle" dominant-baseline="middle">test4_camera_a4_rect.py</text>
+  <text x="222" y="353" font-size="12" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#334155" text-anchor="middle" dominant-baseline="middle">验证任意旋转下 0-1-2-3 顺时针</text>
+  <line x1="390" y1="320" x2="450" y2="320" stroke="#475569" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow-gray)"/>
+  <rect x="450" y="255" width="335" height="130" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2.2"/>
+  <rect x="450" y="255" width="335" height="34" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="617" y="272" font-size="14" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">Stage 5 · 红光标定联调</text>
+  <text x="617" y="321" font-size="12.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">test5 + src/red_target</text>
+  <text x="617" y="353" font-size="12" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#334155" text-anchor="middle" dominant-baseline="middle">填四点像素，测基础 1~4 项</text>
+  <line x1="785" y1="320" x2="845" y2="320" stroke="#475569" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow-gray)"/>
+  <rect x="845" y="255" width="335" height="130" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2.2"/>
+  <rect x="845" y="255" width="335" height="34" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="1012" y="272" font-size="14" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">Stage 6 · 绿光 PID 与脱机</text>
+  <text x="1012" y="321" font-size="12.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#16a34a" text-anchor="middle" dominant-baseline="middle">src/green_tracker + export_sd</text>
+  <text x="1012" y="353" font-size="12" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#334155" text-anchor="middle" dominant-baseline="middle">调 P/D/死区，拷 TF 卡脱机验收</text>
+</svg>
