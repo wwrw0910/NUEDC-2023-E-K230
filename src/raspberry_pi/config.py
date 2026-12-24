@@ -9,18 +9,20 @@
 # CAMERA_TYPE 可选:
 #   "picam2" : 树莓派官方 CSI 排线摄像头（OV5647 / IMX219 / IMX708）
 #   "usb"    : 普通免驱 USB 摄像头
-CAMERA_TYPE = "picam2"
+#   "oakd"   : Luxonis OAK-D / OAK-D Pro W 双目深度相机（通过 depthai 读取中间 RGB 镜头）
+CAMERA_TYPE = "oakd"
 USB_CAM_INDEX = 0
 
 FRAME_WIDTH = 640
 FRAME_HEIGHT = 480
 FRAME_FPS = 30
 
-# Picamera2 画面翻转与曝光控制（设 MANUAL_EXPOSURE_US = None 则使用自动曝光）
+# 画面翻转与曝光控制（设 MANUAL_EXPOSURE_US = None 则使用自动曝光）
 PI_HFLIP = False
 PI_VFLIP = False
 MANUAL_EXPOSURE_US = 8000     # 单位：微秒（调低曝光防激光过曝，例如 3000 ~ 15000）
 MANUAL_GAIN = 1.5
+OAKD_ISO = 400
 USB_EXPOSURE = -7
 
 # 无显示器脱机自启动时设为 False（避免 cv2.imshow 无桌面报错）

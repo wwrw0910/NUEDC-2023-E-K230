@@ -40,6 +40,7 @@ def main():
     all_ok &= check_module("numpy", "NumPy 矩阵运算", required=True)
     all_ok &= check_module("serial", "pyserial 串口通信", required=False)
     all_ok &= check_module("picamera2", "官方 CSI 摄像头驱动", required=False)
+    all_ok &= check_module("depthai", "OAK-D / OAK-D Pro W 摄像头驱动", required=False)
     all_ok &= check_module("gpiozero", "40Pin 按键/LED/蜂鸣器", required=False)
     check_module("adafruit_servokit", "PCA9685 舵机扩展板（仅方案A需要）", required=False)
 

@@ -28,8 +28,12 @@ fi
 "$VENV_DIR/bin/pip" install --upgrade pip || true
 "$VENV_DIR/bin/pip" install adafruit-circuitpython-servokit "gpiod>=2.2.2,<3" || \
     echo "[WARN] servokit/gpiod 安装失败；若仅使用串口接 STM32 或 mock 模式可忽略"
+"$VENV_DIR/bin/pip" install depthai || \
+    echo "[WARN] depthai 安装失败；如不使用 OAK-D 系列摄像头可忽略"
 
-echo "=== [3/4] 开启 I2C 与硬件串口（关闭串口登录控制台） ==="
+echo "=== [3/4] 开启 I2C、硬件串口并写入 OAK-D USB udev 权限规则 ==="
+echo 'SUBSYSTEM=="usb", ATTRS{idVendor}=="03e7", MODE="0666"' | sudo tee /etc/udev/rules.d/80-movidius.rules >/dev/null
+sudo udevadm control --reload-rules && sudo udevadm trigger || true
 sudo raspi-config nonint do_i2c 0
 if sudo raspi-config nonint do_serial_hw 0 2>/dev/null; then
     sudo raspi-config nonint do_serial_cons 1
