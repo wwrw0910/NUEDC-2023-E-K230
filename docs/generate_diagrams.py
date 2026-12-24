@@ -584,6 +584,162 @@ def draw_06_debug_roadmap():
     return c
 
 
+def draw_07_jetson_nano_wiring():
+    """图 7：Jetson Nano B01 单板方案实物级接口与两种云台驱动接法图"""
+    c = SvgCanvas(1280, 790, bg="#f8fafc")
+    c.text(640, 32, "NVIDIA Jetson Nano B01 单板毕设方案：接线全景与双模式适配图", size=22, bold=True)
+    c.text(640, 58, "⚠ 核心防烧板红线：DC 圆口仅限 5V⎓4A 供电（严禁插 12V！）；40Pin 全部为 3.3V 电平；舵机动力必须单独供电", size=13, fill="#dc2626", bold=True)
+
+    # 1. 顶部：供电与摄像头
+    c.rect(70, 88, 360, 110, fill="#fef2f2", stroke="#dc2626", sw=2.2, rx=10)
+    c.text(250, 114, "5V⎓4A DC 稳压电源适配器", size=15, fill="#991b1b", bold=True)
+    c.text(250, 140, "接入左下角 J25 圆口（需确认 J48 跳线帽已插上）", size=12, fill="#7f1d1d")
+    c.text(250, 168, "禁止用普通 5V2A 手机头或插错 12V 电源！", size=12, fill="#dc2626", bold=True)
+
+    c.rect(470, 88, 340, 110, fill="#e0f2fe", stroke="#0284c7", sw=2.2, rx=10)
+    c.text(640, 114, "全局摄像头（二选一，正对 1m 白屏）", size=15, fill="#0369a1", bold=True)
+    c.text(640, 142, "推荐：USB 免驱摄像头（直接插底部 USB 3.0 口）", size=12, fill="#0c4a6e")
+    c.text(640, 168, "或：IMX219 CSI 排线摄像头（接左侧 CSI0 口）", size=12, fill="#0c4a6e")
+
+    c.rect(850, 88, 360, 110, fill="#f0fdf4", stroke="#16a34a", sw=2.2, rx=10)
+    c.text(1030, 114, "外部 5V/12V 云台独立动力电源", size=15, fill="#166534", bold=True)
+    c.text(1030, 142, "专供 4 个舵机/电机与激光模组（与 Jetson 共地）", size=12, fill="#14532d")
+    c.text(1030, 168, "切勿从 Jetson 40Pin 5V 脚直接拉大电流给舵机！", size=12, fill="#dc2626", bold=True)
+
+    # 2. 中央 Jetson Nano 主板框
+    c.rect(70, 240, 1140, 175, fill="#ffffff", stroke="#0f172a", sw=2.6, rx=12)
+    c.rect(70, 240, 1140, 38, fill="#0f172a", stroke="#0f172a", sw=1, rx=10)
+    c.text(640, 259, "NVIDIA Jetson Nano B01 开发板（Ubuntu + Python3 + OpenCV，单视觉主机处理全屏）", size=14, fill="#ffffff", bold=True)
+
+    c.badge(95, 290, 230, 34, "J25 DC 5V4A 口 + J48跳线帽", bg="#fee2e2", stroke="#dc2626", fg="#991b1b", size=11)
+    c.badge(490, 290, 300, 34, "USB 3.0 口 / 左侧 CSI0 排线口", bg="#dbeafe", stroke="#2563eb", fg="#1e3a8a", size=11)
+    c.badge(860, 290, 320, 34, "USB口 (接USB转TTL) / Pin 8,10 (/dev/ttyTHS1)", bg="#ffedd5", stroke="#ea580c", fg="#9a3412", size=11)
+
+    c.line(210, 198, 210, 290, stroke="#dc2626", sw=2.6, arrow="red")
+    c.line(640, 198, 640, 290, stroke="#2563eb", sw=2.6, arrow="blue")
+
+    c.text(640, 344, "J41 40Pin 排针（全部为 3.3V 电平；物理排针号 BOARD 编号如下）", size=12.5, fill="#334155", bold=True)
+    c.badge(95, 368, 255, 34, "Pin1(3.3V) Pin3(SDA) Pin5(SCL) Pin6(GND)", bg="#dcfce7", stroke="#16a34a", fg="#166534", size=10.5, mono=True)
+    c.badge(370, 368, 215, 34, "Pin11(启动) / Pin13(急停) + GND", bg="#f3e8ff", stroke="#7c3aed", fg="#5b21b6", size=10.5, mono=True)
+    c.badge(605, 368, 200, 34, "Pin15(LED) / Pin16(蜂鸣器)", bg="#fef9c3", stroke="#ca8a04", fg="#854d0e", size=10.5, mono=True)
+    c.badge(825, 368, 245, 34, "Pin6/9/14 (GND 共地汇流点)", bg="#e2e8f0", stroke="#334155", fg="#0f172a", size=10.5, mono=True)
+
+    # 3. 底部两大可选执行器分支 + 外设
+    # 分支 A：PCA9685 控普通舵机（无 STM32）
+    c.rect(70, 480, 380, 245, fill="#f0fdf4", stroke="#16a34a", sw=2.2, rx=10)
+    c.text(260, 506, "方案 A（最省事，无需 STM32）：PCA9685 驱动板", size=13.5, fill="#166534", bold=True)
+    c.text(260, 530, "config.py 设 ACTUATOR_TYPE = \"pca9685\"", size=11.5, fill="#15803d", mono=True, bold=True)
+    c.badge(95, 550, 330, 34, "I2C 接线：3.3V→VCC | SDA→Pin3 | SCL→Pin5 | GND→Pin6", bg="#ffffff", stroke="#16a34a", fg="#0f172a", size=10.5)
+    c.badge(95, 594, 330, 32, "绿色 V+ 端子接独立 5V 舵机电源（非 Jetson 供电）", bg="#fee2e2", stroke="#dc2626", fg="#991b1b", size=10.5)
+    c.text(260, 650, "CH0: 红光Yaw | CH1: 红光Pitch\nCH2: 绿光Yaw | CH3: 绿光Pitch", size=11.5, fill="#1e293b", bold=True)
+    c.text(260, 700, "直接驱动实验室现有 4 个普通 3 线 PWM 舵机", size=11, fill="#475569")
+    c.line(225, 402, 225, 480, stroke="#16a34a", sw=2.6, arrow="green")
+
+    # 中间：按键 & 声光外设
+    c.rect(475, 480, 320, 245, fill="#ffffff", stroke="#7c3aed", sw=2, rx=10)
+    c.text(635, 506, "实体按键与锁定声光报警（可选）", size=13.5, fill="#5b21b6", bold=True)
+    c.text(635, 530, "未接实体按键时，直接用键盘 1/2/3/g/空格 调试", size=11, fill="#475569")
+    c.badge(495, 554, 280, 42, "KEY_START → Pin11 + GND\nKEY_PAUSE → Pin13 + GND", bg="#f3e8ff", stroke="#7c3aed", fg="#5b21b6", size=11)
+    c.badge(495, 608, 280, 42, "LED 指示灯 → Pin15 (串330Ω) + GND\n3.3V 有源蜂鸣器 → Pin16 + 3.3V + GND", bg="#fef9c3", stroke="#ca8a04", fg="#854d0e", size=11)
+    c.text(635, 684, "config.py 设 USE_PHYSICAL_GPIO = True 开启", size=11, fill="#334155", mono=True, bold=True)
+    c.line(480, 402, 530, 480, stroke="#7c3aed", sw=2.2, arrow="purple")
+    c.line(705, 402, 705, 480, stroke="#ca8a04", sw=2.2, arrow="orange")
+
+    # 分支 B：串口连接实验室现有 STM32
+    c.rect(820, 480, 390, 245, fill="#fff7ed", stroke="#ea580c", sw=2.2, rx=10)
+    c.text(1015, 506, "方案 B（已有现成 STM32 控云台）：串口联动", size=13.5, fill="#9a3412", bold=True)
+    c.text(1015, 530, "config.py 设 ACTUATOR_TYPE = \"serial_mcu\"", size=11.5, fill="#c2410c", mono=True, bold=True)
+    c.badge(845, 550, 340, 36, "USB转TTL模块 (打到3.3V档) → TX↔RX 交叉接 STM32", bg="#ffffff", stroke="#ea580c", fg="#0f172a", size=10.5)
+    c.badge(845, 596, 340, 32, "或 Pin8(TX)→STM32_RX | Pin10(RX)→STM32_TX | 共地", bg="#ffedd5", stroke="#ea580c", fg="#9a3412", size=10.5)
+    c.text(1015, 654, "串口协议帧 (115200 bps)：\n#A,<ry*100>,<rp*100>,<gy*100>,<gp*100>,<pause>!", size=11, fill="#1e293b", bold=True, mono=True)
+    c.text(1015, 700, "适合实验室原本就用 STM32 控 PWM 舵机/步进电机", size=11, fill="#475569")
+    c.line(1135, 324, 1135, 480, stroke="#ea580c", sw=2.6, arrow="orange")
+
+    # 独立电源绕行底部空白通道连线到方案 A（避免横穿中间卡片）
+    c.polyline([(1210, 143), (1250, 143), (1250, 736), (260, 736), (260, 725)], stroke="#dc2626", sw=2.2, dash="5,4", arrow="red")
+    c.text(1248, 430, "独立\n5V", size=10.5, fill="#dc2626", bold=True)
+
+    c.rect(70, 750, 1140, 32, fill="#f1f5f9", stroke="#cbd5e1", sw=1, rx=6)
+    c.text(640, 766, "提示：5V 激光模组（红/绿）直接接独立 5V 电源和开关；无论用方案 A 还是方案 B，所有 GND（电源/Jetson/驱动板/STM32）必须连成共地！", size=11.5, fill="#334155")
+    return c
+
+
+def draw_08_raspberry_pi_wiring():
+    """图 8：树莓派（Pi 3B+/4B/5 通用）单板方案接线全景与双模式适配图"""
+    c = SvgCanvas(1280, 790, bg="#f8fafc")
+    c.text(640, 32, "树莓派（Raspberry Pi 4B / 5 / 3B+）单板毕设方案：接线全景与双模式适配图", size=21.5, bold=True)
+    c.text(640, 58, "⚠ 核心提醒：40Pin 排针全部为 3.3V 电平（不耐 5V）；舵机动力必须单独供电；使用硬串口需在 raspi-config 关闭串口登录", size=13, fill="#dc2626", bold=True)
+
+    # 1. 顶部：供电、摄像头、云台独立电源
+    c.rect(70, 88, 360, 110, fill="#fef2f2", stroke="#dc2626", sw=2.2, rx=10)
+    c.text(250, 114, "树莓派官方 Type-C 供电电源", size=15, fill="#991b1b", bold=True)
+    c.text(250, 140, "Pi 4B 需 5V⎓3A | Pi 5 需 5V⎓5A（别用弱充电头）", size=12, fill="#7f1d1d")
+    c.text(250, 168, "供电不足会反复掉电、摄像头报断开！", size=12, fill="#dc2626", bold=True)
+
+    c.rect(470, 88, 340, 110, fill="#e0f2fe", stroke="#0284c7", sw=2.2, rx=10)
+    c.text(640, 114, "全局摄像头（二选一，正对 1m 白屏）", size=15, fill="#0369a1", bold=True)
+    c.text(640, 142, "官方 CSI 排线摄像头（Picamera2 BGR888 直出）", size=12, fill="#0c4a6e")
+    c.text(640, 168, "或：普通免驱 USB 摄像头（插 USB 口即用）", size=12, fill="#0c4a6e")
+
+    c.rect(850, 88, 360, 110, fill="#f0fdf4", stroke="#16a34a", sw=2.2, rx=10)
+    c.text(1030, 114, "外部 5V/12V 云台独立动力电源", size=15, fill="#166534", bold=True)
+    c.text(1030, 142, "专供 4 个舵机/电机与激光模组（与树莓派共地）", size=12, fill="#14532d")
+    c.text(1030, 168, "切勿直接从树莓派 5V 排针同时带 4 个舵机！", size=12, fill="#dc2626", bold=True)
+
+    # 2. 中央树莓派主板
+    c.rect(70, 240, 1140, 175, fill="#ffffff", stroke="#be123c", sw=2.6, rx=12)
+    c.rect(70, 240, 1140, 38, fill="#be123c", stroke="#be123c", sw=1, rx=10)
+    c.text(640, 259, "树莓派 Raspberry Pi 主控板（Raspberry Pi OS + Python3 + Picamera2 + OpenCV）", size=14, fill="#ffffff", bold=True)
+
+    c.badge(95, 290, 230, 34, "USB-C 5V 供电口", bg="#fee2e2", stroke="#dc2626", fg="#991b1b", size=11)
+    c.badge(490, 290, 300, 34, "CSI 排线口 (CAM0) / USB 接口", bg="#dbeafe", stroke="#2563eb", fg="#1e3a8a", size=11)
+    c.badge(860, 290, 320, 34, "USB转TTL口 / Pin8(GPIO14) Pin10(GPIO15)", bg="#ffedd5", stroke="#ea580c", fg="#9a3412", size=11)
+
+    c.line(210, 198, 210, 290, stroke="#dc2626", sw=2.6, arrow="red")
+    c.line(640, 198, 640, 290, stroke="#2563eb", sw=2.6, arrow="blue")
+
+    c.text(640, 344, "40Pin GPIO 排针（3.3V 电平；代码 gpiozero 使用 BCM 编号，括号外为物理排针号）", size=12.5, fill="#334155", bold=True)
+    c.badge(95, 368, 260, 34, "Pin1(3.3V) Pin3(SDA) Pin5(SCL) Pin6(GND)", bg="#dcfce7", stroke="#16a34a", fg="#166534", size=10.5, mono=True)
+    c.badge(370, 368, 225, 34, "Pin11(GPIO17) / Pin13(GPIO27)", bg="#f3e8ff", stroke="#7c3aed", fg="#5b21b6", size=10.5, mono=True)
+    c.badge(610, 368, 225, 34, "Pin15(GPIO22) / Pin16(GPIO23)", bg="#fef9c3", stroke="#ca8a04", fg="#854d0e", size=10.5, mono=True)
+    c.badge(850, 368, 220, 34, "Pin6/9/14 (GND 共地点)", bg="#e2e8f0", stroke="#334155", fg="#0f172a", size=10.5, mono=True)
+
+    # 3. 底部两大可选执行器 + 外设
+    c.rect(70, 480, 380, 245, fill="#f0fdf4", stroke="#16a34a", sw=2.2, rx=10)
+    c.text(260, 506, "方案 A（无需 STM32）：PCA9685 舵机驱动板", size=13.5, fill="#166534", bold=True)
+    c.text(260, 530, "config.py 设 ACTUATOR_TYPE = \"pca9685\"", size=11.5, fill="#15803d", mono=True, bold=True)
+    c.badge(95, 550, 330, 34, "I2C 接线：3.3V→VCC | Pin3→SDA | Pin5→SCL | Pin6→GND", bg="#ffffff", stroke="#16a34a", fg="#0f172a", size=10.5)
+    c.badge(95, 594, 330, 32, "绿色 V+ 端子接独立 5V 舵机电源（需 raspi-config 开 I2C）", bg="#fee2e2", stroke="#dc2626", fg="#991b1b", size=10.5)
+    c.text(260, 650, "CH0: 红光Yaw | CH1: 红光Pitch\nCH2: 绿光Yaw | CH3: 绿光Pitch", size=11.5, fill="#1e293b", bold=True)
+    c.text(260, 700, "直接驱动实验室现有 4 个普通 3 线 PWM 舵机", size=11, fill="#475569")
+    c.line(225, 402, 225, 480, stroke="#16a34a", sw=2.6, arrow="green")
+
+    c.rect(475, 480, 320, 245, fill="#ffffff", stroke="#7c3aed", sw=2, rx=10)
+    c.text(635, 506, "实体按键与锁定声光报警（可选）", size=13.5, fill="#5b21b6", bold=True)
+    c.text(635, 530, "未接实体按键时，直接用键盘 1/2/3/g/空格 调试", size=11, fill="#475569")
+    c.badge(495, 554, 280, 42, "KEY_START → Pin11(GPIO17) + GND\nKEY_PAUSE → Pin13(GPIO27) + GND", bg="#f3e8ff", stroke="#7c3aed", fg="#5b21b6", size=10.5)
+    c.badge(495, 608, 280, 42, "LED → Pin15(GPIO22,串330Ω) + GND\n蜂鸣器 → Pin16(GPIO23) + 3.3V + GND", bg="#fef9c3", stroke="#ca8a04", fg="#854d0e", size=10.5)
+    c.text(635, 684, "config.py 设 USE_PHYSICAL_GPIO = True 开启", size=11, fill="#334155", mono=True, bold=True)
+    c.line(480, 402, 530, 480, stroke="#7c3aed", sw=2.2, arrow="purple")
+    c.line(710, 402, 710, 480, stroke="#ca8a04", sw=2.2, arrow="orange")
+
+    c.rect(820, 480, 390, 245, fill="#fff7ed", stroke="#ea580c", sw=2.2, rx=10)
+    c.text(1015, 506, "方案 B（联动实验室 STM32）：串口控云台", size=13.5, fill="#9a3412", bold=True)
+    c.text(1015, 530, "config.py 设 ACTUATOR_TYPE = \"serial_mcu\"", size=11.5, fill="#c2410c", mono=True, bold=True)
+    c.badge(845, 550, 340, 36, "Pin8(TXD)→STM32_RX | Pin10(RXD)→STM32_TX | 共地", bg="#ffffff", stroke="#ea580c", fg="#0f172a", size=10.5)
+    c.badge(845, 596, 340, 32, "或插 USB转TTL模块 (3.3V档) 连 STM32 (/dev/ttyUSB0)", bg="#ffedd5", stroke="#ea580c", fg="#9a3412", size=10.5)
+    c.text(1015, 654, "串口协议帧 (115200 bps)：\n#A,<ry*100>,<rp*100>,<gy*100>,<gp*100>,<pause>!", size=11, fill="#1e293b", bold=True, mono=True)
+    c.text(1015, 700, "使用 /dev/serial0 前需 raspi-config 关闭串口登录", size=11, fill="#475569")
+    c.line(1135, 324, 1135, 480, stroke="#ea580c", sw=2.6, arrow="orange")
+
+    c.polyline([(1210, 143), (1250, 143), (1250, 736), (260, 736), (260, 725)], stroke="#dc2626", sw=2.2, dash="5,4", arrow="red")
+    c.text(1248, 430, "独立\n5V", size=10.5, fill="#dc2626", bold=True)
+
+    c.rect(70, 750, 1140, 32, fill="#f1f5f9", stroke="#cbd5e1", sw=1, rx=6)
+    c.text(640, 766, "提示：5V 激光模组（红/绿）接独立 5V 电源与开关；所有设备（树莓派 Pin6、PCA9685/STM32、电源负极）必须共地！", size=11.5, fill="#334155")
+    return c
+
+
 def find_browser():
     for p in CHROME_PATHS:
         if p.exists():
@@ -631,6 +787,8 @@ def main():
         ("04_polar_and_homography", draw_04_polar_and_homography()),
         ("05_gimbal_geometry", draw_05_gimbal_geometry()),
         ("06_debug_roadmap", draw_06_debug_roadmap()),
+        ("07_jetson_nano_wiring", draw_07_jetson_nano_wiring()),
+        ("08_raspberry_pi_wiring", draw_08_raspberry_pi_wiring()),
     ]
 
     for name, canvas in diagrams:

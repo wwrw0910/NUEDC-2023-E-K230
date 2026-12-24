@@ -65,7 +65,9 @@ flowchart TB
 3. [03_视觉算法与几何控制原理详解.md](file:///e:/codes/23E/docs/03_视觉算法与几何控制原理详解.md) —— 低曝光防过曝、LAB 阈值、极角顺时针排序、四点单应性矩阵标定、三角函数逆解、直线插补与 PID 原理（可直接参考撰写毕设论文）
 4. [04_从零调试步骤与毕设实验指南.md](file:///e:/codes/23E/docs/04_从零调试步骤与毕设实验指南.md) —— `test1` 到 `test5` 逐关通关教程、脱机自启动 `main.py` 部署、故障排查手册、毕设实验数据表格模板
 5. [05_一个月冲刺规划与教程资料导航.md](file:///e:/codes/23E/docs/05_一个月冲刺规划与教程资料导航.md) —— **30 天零基础毕设冲刺日程表**与全套已核实官方/开源教程链接汇总
-6. **高清插图与 LaTeX 论文矢量源码**：
+6. [06_JetsonNano单板适配方案.md](file:///e:/codes/23E/docs/06_JetsonNano单板适配方案.md) —— **实验室现成 Jetson Nano B01 单板方案**（适配 USB/CSI 摄像头、PCA9685 舵机或串口连接 STM32）
+7. [07_树莓派单板适配方案.md](file:///e:/codes/23E/docs/07_树莓派单板适配方案.md) —— **实验室现成树莓派（Pi 4B/5/3B+）单板方案**（适配 Picamera2/USB、gpiozero 与 `/dev/serial0`）
+8. **高清插图与 LaTeX 论文矢量源码**：
    * 全部高清插图位于 `docs/images/`（`01_wiring_overview` ~ `06_debug_roadmap`，同时提供 `.png` 和 `.svg` 矢量图，可由 [generate_diagrams.py](file:///e:/codes/23E/docs/generate_diagrams.py) 一键重绘）
    * 毕设论文专用 **LaTeX TikZ 矢量源码**位于 [23E_diagrams.tex](file:///e:/codes/23E/docs/latex/23E_diagrams.tex)（可用 `xelatex 23E_diagrams.tex` 或 Overleaf 编译为矢量 PDF）
 
@@ -85,6 +87,12 @@ flowchart TB
 * `src/green_tracker/` —— **绿光系统业务源码**
   * [config.py](file:///e:/codes/23E/src/green_tracker/config.py) | [pid.py](file:///e:/codes/23E/src/green_tracker/pid.py) | [vision_green.py](file:///e:/codes/23E/src/green_tracker/vision_green.py) | [main.py](file:///e:/codes/23E/src/green_tracker/main.py)
 * [export_sd.py](file:///e:/codes/23E/src/export_sd.py) —— **TF 卡一键打包脚本**：运行 `python src/export_sd.py` 自动生成可直拷 TF 卡的扁平目录 `dist/red_sd/` 与 `dist/green_sd/`
+* `src/cv_common/` —— **Linux 边缘主机（Jetson Nano / 树莓派）共用视觉与控制核心**
+  * [vision_cv.py](file:///e:/codes/23E/src/cv_common/vision_cv.py) | [pid_cv.py](file:///e:/codes/23E/src/cv_common/pid_cv.py) | [actuator_cv.py](file:///e:/codes/23E/src/cv_common/actuator_cv.py) | [runner_cv.py](file:///e:/codes/23E/src/cv_common/runner_cv.py)
+* `src/jetson_nano/` —— **实验室单板 Jetson Nano B01 适配入口**
+  * [config.py](file:///e:/codes/23E/src/jetson_nano/config.py) | [camera_nano.py](file:///e:/codes/23E/src/jetson_nano/camera_nano.py) | [gpio_nano.py](file:///e:/codes/23E/src/jetson_nano/gpio_nano.py) | [tune_and_calibrate.py](file:///e:/codes/23E/src/jetson_nano/tune_and_calibrate.py) | [main.py](file:///e:/codes/23E/src/jetson_nano/main.py)
+* `src/raspberry_pi/` —— **实验室单板树莓派（Picamera2 + gpiozero）适配入口**
+  * [config.py](file:///e:/codes/23E/src/raspberry_pi/config.py) | [camera_pi.py](file:///e:/codes/23E/src/raspberry_pi/camera_pi.py) | [gpio_pi.py](file:///e:/codes/23E/src/raspberry_pi/gpio_pi.py) | [tune_and_calibrate.py](file:///e:/codes/23E/src/raspberry_pi/tune_and_calibrate.py) | [main.py](file:///e:/codes/23E/src/raspberry_pi/main.py)
 
 ---
 
