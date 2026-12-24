@@ -11,6 +11,7 @@ echo "=== [1/4] 更新 apt 软件源并安装视觉 / GPIO / 串口基础包 ===
 sudo apt update
 sudo apt install -y \
     python3-pip \
+    python3-venv \
     python3-opencv \
     python3-numpy \
     python3-picamera2 \
@@ -19,12 +20,14 @@ sudo apt install -y \
     python3-serial \
     i2c-tools
 
-echo "=== [2/4] 安装 PCA9685 舵机驱动库（仅方案 A 需要，已自动兼容 Bookworm/Bullseye） ==="
-if pip3 install --help | grep -q -- "--break-system-packages"; then
-    sudo pip3 install adafruit-circuitpython-servokit --break-system-packages || true
-else
-    sudo pip3 install adafruit-circuitpython-servokit || true
+echo "=== [2/4] 创建继承系统包的虚拟环境 ~/venv_23e 并安装 PCA9685 / Blinka 依赖 ==="
+VENV_DIR="$HOME/venv_23e"
+if [ ! -d "$VENV_DIR" ]; then
+    python3 -m venv --system-site-packages "$VENV_DIR"
 fi
+"$VENV_DIR/bin/pip" install --upgrade pip || true
+"$VENV_DIR/bin/pip" install adafruit-circuitpython-servokit "gpiod>=2.2.2,<3" || \
+    echo "[WARN] servokit/gpiod 安装失败；若仅使用串口接 STM32 或 mock 模式可忽略"
 
 echo "=== [3/4] 开启 I2C 与硬件串口（关闭串口登录控制台） ==="
 sudo raspi-config nonint do_i2c 0
@@ -46,6 +49,7 @@ echo ""
 echo "=================================================================="
 echo "环境配置完成！请先重启树莓派使串口/I2C与权限组生效："
 echo "    sudo reboot"
-echo "重启后运行自检脚本验证全部依赖："
+echo "重启后先激活虚拟环境，再运行自检脚本验证全部依赖："
+echo "    source ~/venv_23e/bin/activate"
 echo "    python3 check_env.py"
 echo "=================================================================="
