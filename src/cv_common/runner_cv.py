@@ -15,6 +15,7 @@ from actuator_cv import create_actuator
 from pid_cv import PIDController
 from vision_cv import (
     LaserTrackerCV,
+    angles_to_screen_xy,
     apply_homography,
     clamp,
     compute_homography,
@@ -22,6 +23,27 @@ from vision_cv import (
     interpolate_polygon,
     screen_xy_to_angles,
 )
+
+
+def _draw_simulated_lasers(frame_bgr, actuator, h_inv, dist_m):
+    """在 mock 无硬件仿真模式下，将虚拟红/绿激光光斑投影到真实摄像头画面中。"""
+    sim = frame_bgr.copy()
+    fh, fw = sim.shape[:2]
+
+    def _to_pixel(angles):
+        xm, ym = angles_to_screen_xy(angles[0], angles[1], dist_m)
+        u, v = apply_homography(h_inv, xm, ym)
+        return (int(clamp(round(u), 0, fw - 1)), int(clamp(round(v), 0, fh - 1)))
+
+    ru, rv = _to_pixel(actuator.red_angles)
+    gu, gv = _to_pixel(actuator.green_angles)
+
+    # 红光斑画外圈（半径 9），绿光斑画内圈（半径 5），重合时红圈不被遮盖，便于双掩码同时识别
+    cv2.circle(sim, (ru, rv), 9, (0, 0, 255), -1)
+    cv2.circle(sim, (ru, rv), 2, (240, 240, 255), -1)
+    cv2.circle(sim, (gu, gv), 5, (0, 255, 0), -1)
+    cv2.circle(sim, (gu, gv), 2, (240, 255, 240), -1)
+    return sim
 
 
 def _create_trackbar_window(name, lo, hi):
@@ -126,6 +148,8 @@ def run_tracking_app(cfg, cap, alert_io, work_dir, board_label="Linux CV"):
         cfg.CAL_SCREEN_PIXELS,
         [(-h, h), (h, h), (h, -h), (-h, -h)],
     )
+    h_inv = np.linalg.inv(homography)
+    sim_enabled = (cfg.ACTUATOR_TYPE == "mock") and getattr(cfg, "SIMULATE_MOCK_LASERS", True)
 
     waypoints = []
     wp_idx = 0
@@ -136,9 +160,29 @@ def run_tracking_app(cfg, cap, alert_io, work_dir, board_label="Linux CV"):
     armed_mode = 1
     log_rows = []
     t_start = time.monotonic()
+    win_name = f"{board_label} 23E"
+
+    if sim_enabled and cfg.SHOW_GUI:
+        dragging_red = [False]
+
+        def _on_sim_mouse(event, x, y, flags, param):
+            if event == cv2.EVENT_LBUTTONDOWN:
+                dragging_red[0] = True
+            elif event == cv2.EVENT_LBUTTONUP:
+                dragging_red[0] = False
+            if dragging_red[0] and event in (cv2.EVENT_LBUTTONDOWN, cv2.EVENT_MOUSEMOVE):
+                waypoints.clear()
+                xm, ym = apply_homography(homography, x, y)
+                yaw, pitch = screen_xy_to_angles(xm, ym, cfg.SCREEN_DIST_M)
+                actuator.set_red(yaw, pitch)
+
+        cv2.namedWindow(win_name, cv2.WINDOW_NORMAL)
+        cv2.setMouseCallback(win_name, _on_sim_mouse)
 
     print(f"=== {board_label} 23E 系统启动 ===")
     print("键盘控制: [1]=原点复位 | [2]=0.5m框 | [3]=A4靶纸 | [g]=启停绿光追踪 | [空格]=急停 | [q]=退出")
+    if sim_enabled:
+        print("[SIM] 无云台虚拟激光仿真已开启：可先按 2/3 让红点巡线、按 g 追红点，或鼠标左键拖动画面移动虚拟红点！")
 
     try:
         while True:
@@ -211,7 +255,8 @@ def run_tracking_app(cfg, cap, alert_io, work_dir, board_label="Linux CV"):
                     actuator.set_red(yaw, pitch)
                     wp_idx += 1
 
-            red_xy, green_xy, red_fresh = tracker.detect(frame)
+            proc_frame = _draw_simulated_lasers(frame, actuator, h_inv, cfg.SCREEN_DIST_M) if sim_enabled else frame
+            red_xy, green_xy, red_fresh = tracker.detect(proc_frame)
             dist_px = None
             if green_tracking and not paused and red_xy is not None and green_xy is not None:
                 rx, ry = red_xy
@@ -240,7 +285,11 @@ def run_tracking_app(cfg, cap, alert_io, work_dir, board_label="Linux CV"):
                 alert_io.set_alert(False)
 
             if cfg.SHOW_GUI:
-                vis = frame.copy()
+                vis = proc_frame.copy()
+                for i in range(4):
+                    c1 = (int(cfg.CAL_SCREEN_PIXELS[i][0]), int(cfg.CAL_SCREEN_PIXELS[i][1]))
+                    c2 = (int(cfg.CAL_SCREEN_PIXELS[(i + 1) % 4][0]), int(cfg.CAL_SCREEN_PIXELS[(i + 1) % 4][1]))
+                    cv2.line(vis, c1, c2, (160, 160, 160), 1)
                 preview_a4 = detect_a4_corners_cv(frame, cfg.MIN_A4_AREA_PX, cfg.MAX_A4_AREA_PX)
                 if preview_a4 is not None:
                     for i in range(4):
@@ -252,9 +301,16 @@ def run_tracking_app(cfg, cap, alert_io, work_dir, board_label="Linux CV"):
                     cv2.drawMarker(vis, (int(red_xy[0]), int(red_xy[1])), (0, 0, 255), cv2.MARKER_CROSS, 18, 2)
                 if green_xy is not None:
                     cv2.drawMarker(vis, (int(green_xy[0]), int(green_xy[1])), (0, 255, 0), cv2.MARKER_CROSS, 18, 2)
-                status = f"Pause={paused} | Track={green_tracking} | ErrPx={dist_px:.1f}" if dist_px is not None else f"Pause={paused} | Track={green_tracking}"
-                cv2.putText(vis, status, (12, 26), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (255, 255, 255), 2)
-                cv2.imshow(f"{board_label} 23E", vis)
+                locked = lock_streak >= cfg.LOCK_FRAMES_REQUIRED
+                sim_tag = " [SIM]" if sim_enabled else ""
+                lock_tag = " | LOCKED!" if locked else ""
+                status = (
+                    f"Pause={paused} | Track={green_tracking} | ErrPx={dist_px:.1f}{lock_tag}{sim_tag}"
+                    if dist_px is not None
+                    else f"Pause={paused} | Track={green_tracking}{sim_tag}"
+                )
+                cv2.putText(vis, status, (12, 26), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
+                cv2.imshow(win_name, vis)
 
     except KeyboardInterrupt:
         print("用户中断退出")

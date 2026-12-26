@@ -34,6 +34,7 @@ SHOW_GUI = True
 #   "pca9685"    : 树莓派 I2C (Pin 3/5) 直控 PCA9685 舵机驱动板（无需 STM32，推荐！）
 #   "serial_mcu" : 树莓派串口连接实验室现成 STM32 下位机
 ACTUATOR_TYPE = "mock"
+SIMULATE_MOCK_LASERS = True   # mock 模式下在画面中投影虚拟红绿激光斑，无云台也能看完整跟踪动画
 
 # --- PCA9685 通道与舵机零位配置 ---
 PCA_CH_RED_YAW = 0

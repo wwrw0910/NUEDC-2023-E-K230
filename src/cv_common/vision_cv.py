@@ -71,6 +71,15 @@ def screen_xy_to_angles(x_m, y_m, dist_m=1.0):
     return yaw, pitch
 
 
+def angles_to_screen_xy(yaw_deg, pitch_deg, dist_m=1.0):
+    """三维云台正运动学：(yaw_deg, pitch_deg) -> 屏幕物理坐标 (x_m, y_m) [米]。"""
+    d = float(dist_m)
+    x_m = d * math.tan(math.radians(float(yaw_deg)))
+    horiz = math.sqrt(x_m * x_m + d * d)
+    y_m = horiz * math.tan(math.radians(float(pitch_deg)))
+    return x_m, y_m
+
+
 def interpolate_polygon(vertices_xy, steps_per_edge=60):
     """在闭合多边形顶点间做物理直角坐标系直线插补。"""
     waypoints = []
