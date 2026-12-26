@@ -66,8 +66,9 @@ flowchart TB
 4. [04_从零调试步骤与毕设实验指南.md](file:///e:/codes/23E/docs/04_从零调试步骤与毕设实验指南.md) —— `test1` 到 `test5` 逐关通关教程、脱机自启动 `main.py` 部署、故障排查手册、毕设实验数据表格模板
 5. [05_一个月冲刺规划与教程资料导航.md](file:///e:/codes/23E/docs/05_一个月冲刺规划与教程资料导航.md) —— **30 天零基础毕设冲刺日程表**与全套已核实官方/开源教程链接汇总
 6. [06_JetsonNano单板适配方案.md](file:///e:/codes/23E/docs/06_JetsonNano单板适配方案.md) —— **实验室现成 Jetson Nano B01 单板方案**（适配 USB/CSI 摄像头、PCA9685 舵机或串口连接 STM32）
-7. [07_树莓派单板适配方案.md](file:///e:/codes/23E/docs/07_树莓派单板适配方案.md) —— **实验室现成树莓派（Pi 4B/5/3B+）单板方案**（适配 Picamera2/USB、gpiozero 与 `/dev/serial0`）
-8. **高清插图与 LaTeX 论文矢量源码**：
+7. [07_树莓派单板适配方案.md](docs/07_树莓派单板适配方案.md) —— **实验室现成树莓派（Pi 4B/5/3B+）单板方案**（适配 Picamera2/USB/OAK-D、gpiozero 与 `/dev/serial0`）
+8. [08_树莓派代码架构与保姆级实操手册.md](docs/08_树莓派代码架构与保姆级实操手册.md) —— **零基础树莓派逐文件代码拆解与每步运行指令手册**（推荐小白从这里逐条学习）
+9. **高清插图与 LaTeX 论文矢量源码**：
    * 全部高清插图位于 `docs/images/`（`01_wiring_overview` ~ `06_debug_roadmap`，同时提供 `.png` 和 `.svg` 矢量图，可由 [generate_diagrams.py](file:///e:/codes/23E/docs/generate_diagrams.py) 一键重绘）
    * 毕设论文专用 **LaTeX TikZ 矢量源码**位于 [23E_diagrams.tex](file:///e:/codes/23E/docs/latex/23E_diagrams.tex)（可用 `xelatex 23E_diagrams.tex` 或 Overleaf 编译为矢量 PDF）
 
