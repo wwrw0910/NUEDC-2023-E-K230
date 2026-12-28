@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790">
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="830" viewBox="0 0 1300 830">
   <defs>
   <marker id="arrow-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#475569"/></marker>
   <marker id="arrow-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#dc2626"/></marker>
@@ -9,78 +9,90 @@
   <marker id="arrow-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#7c3aed"/></marker>
   <marker id="arrow-dark" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f172a"/></marker>
   </defs>
-  <rect x="0" y="0" width="1280" height="790" fill="#f8fafc"/>
-  <text x="640" y="32" font-size="21.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">树莓派（Raspberry Pi 4B / 5 / 3B+）单板毕设方案：接线全景与双模式适配图</text>
-  <text x="640" y="58" font-size="13" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">⚠ 核心提醒：40Pin 排针全部为 3.3V 电平（不耐 5V）；舵机动力必须单独供电；使用硬串口需在 raspi-config 关闭串口登录</text>
-  <rect x="70" y="88" width="360" height="110" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
-  <text x="250" y="114" font-size="15" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#991b1b" text-anchor="middle" dominant-baseline="middle">树莓派官方 Type-C 供电电源</text>
-  <text x="250" y="140" font-size="12" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#7f1d1d" text-anchor="middle" dominant-baseline="middle">Pi 4B 需 5V⎓3A | Pi 5 需 5V⎓5A（别用弱充电头）</text>
-  <text x="250" y="168" font-size="12" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">供电不足会反复掉电、摄像头报断开！</text>
-  <rect x="470" y="88" width="340" height="110" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
-  <text x="640" y="114" font-size="15" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0369a1" text-anchor="middle" dominant-baseline="middle">全局摄像头（二选一，正对 1m 白屏）</text>
-  <text x="640" y="142" font-size="12" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0c4a6e" text-anchor="middle" dominant-baseline="middle">官方 CSI 排线摄像头（Picamera2 BGR888 直出）</text>
-  <text x="640" y="168" font-size="12" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0c4a6e" text-anchor="middle" dominant-baseline="middle">或：普通免驱 USB 摄像头（插 USB 口即用）</text>
-  <rect x="850" y="88" width="360" height="110" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
-  <text x="1030" y="114" font-size="15" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#166534" text-anchor="middle" dominant-baseline="middle">外部 5V/12V 云台独立动力电源</text>
-  <text x="1030" y="142" font-size="12" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#14532d" text-anchor="middle" dominant-baseline="middle">专供 4 个舵机/电机与激光模组（与树莓派共地）</text>
-  <text x="1030" y="168" font-size="12" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">切勿直接从树莓派 5V 排针同时带 4 个舵机！</text>
-  <rect x="70" y="240" width="1140" height="175" rx="12" fill="#ffffff" stroke="#be123c" stroke-width="2.6"/>
-  <rect x="70" y="240" width="1140" height="38" rx="10" fill="#be123c" stroke="#be123c" stroke-width="1"/>
-  <text x="640" y="259" font-size="14" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">树莓派 Raspberry Pi 主控板（Raspberry Pi OS + Python3 + Picamera2 + OpenCV）</text>
-  <rect x="95" y="290" width="230" height="34" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="210.0" y="307.0" font-size="11" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#991b1b" text-anchor="middle" dominant-baseline="middle">USB-C 5V 供电口</text>
-  <rect x="490" y="290" width="300" height="34" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
-  <text x="640.0" y="307.0" font-size="11" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#1e3a8a" text-anchor="middle" dominant-baseline="middle">CSI 排线口 (CAM0) / USB 接口</text>
-  <rect x="860" y="290" width="320" height="34" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="1020.0" y="307.0" font-size="11" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">USB转TTL口 / Pin8(GPIO14) Pin10(GPIO15)</text>
-  <line x1="210" y1="198" x2="210" y2="290" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-red)"/>
-  <line x1="640" y1="198" x2="640" y2="290" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
-  <text x="640" y="344" font-size="12.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#334155" text-anchor="middle" dominant-baseline="middle">40Pin GPIO 排针（3.3V 电平；代码 gpiozero 使用 BCM 编号，括号外为物理排针号）</text>
-  <rect x="95" y="368" width="260" height="34" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="225.0" y="385.0" font-size="10.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#166534" text-anchor="middle" dominant-baseline="middle">Pin1(3.3V) Pin3(SDA) Pin5(SCL) Pin6(GND)</text>
-  <rect x="370" y="368" width="225" height="34" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="482.5" y="385.0" font-size="10.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">Pin11(GPIO17) / Pin13(GPIO27)</text>
-  <rect x="610" y="368" width="225" height="34" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
-  <text x="722.5" y="385.0" font-size="10.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#854d0e" text-anchor="middle" dominant-baseline="middle">Pin15(GPIO22) / Pin16(GPIO23)</text>
-  <rect x="850" y="368" width="220" height="34" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
-  <text x="960.0" y="385.0" font-size="10.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">Pin6/9/14 (GND 共地点)</text>
-  <rect x="70" y="480" width="380" height="245" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
-  <text x="260" y="506" font-size="13.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#166534" text-anchor="middle" dominant-baseline="middle">方案 A（无需 STM32）：PCA9685 舵机驱动板</text>
-  <text x="260" y="530" font-size="11.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#15803d" text-anchor="middle" dominant-baseline="middle">config.py 设 ACTUATOR_TYPE = &quot;pca9685&quot;</text>
-  <rect x="95" y="550" width="330" height="34" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="260.0" y="567.0" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">I2C 接线：3.3V→VCC | Pin3→SDA | Pin5→SCL | Pin6→GND</text>
-  <rect x="95" y="594" width="330" height="32" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="260.0" y="610.0" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#991b1b" text-anchor="middle" dominant-baseline="middle">绿色 V+ 端子接独立 5V 舵机电源（需 raspi-config 开 I2C）</text>
-  <text x="260" y="642.2375" font-size="11.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#1e293b" text-anchor="middle" dominant-baseline="middle">CH0: 红光Yaw | CH1: 红光Pitch</text>
-  <text x="260" y="657.7624999999999" font-size="11.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#1e293b" text-anchor="middle" dominant-baseline="middle">CH2: 绿光Yaw | CH3: 绿光Pitch</text>
-  <text x="260" y="700" font-size="11" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#475569" text-anchor="middle" dominant-baseline="middle">直接驱动实验室现有 4 个普通 3 线 PWM 舵机</text>
-  <line x1="225" y1="402" x2="225" y2="480" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-green)"/>
-  <rect x="475" y="480" width="320" height="245" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
-  <text x="635" y="506" font-size="13.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">实体按键与锁定声光报警（可选）</text>
-  <text x="635" y="530" font-size="11" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#475569" text-anchor="middle" dominant-baseline="middle">未接实体按键时，直接用键盘 1/2/3/g/空格 调试</text>
-  <rect x="495" y="554" width="280" height="42" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="635.0" y="568.9625" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">KEY_START → Pin11(GPIO17) + GND</text>
-  <text x="635.0" y="581.0375" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">KEY_PAUSE → Pin13(GPIO27) + GND</text>
-  <rect x="495" y="608" width="280" height="42" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
-  <text x="635.0" y="622.9625" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#854d0e" text-anchor="middle" dominant-baseline="middle">LED → Pin15(GPIO22,串330Ω) + GND</text>
-  <text x="635.0" y="635.0375" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#854d0e" text-anchor="middle" dominant-baseline="middle">蜂鸣器 → Pin16(GPIO23) + 3.3V + GND</text>
-  <text x="635" y="684" font-size="11" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#334155" text-anchor="middle" dominant-baseline="middle">config.py 设 USE_PHYSICAL_GPIO = True 开启</text>
-  <line x1="480" y1="402" x2="530" y2="480" stroke="#7c3aed" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
-  <line x1="710" y1="402" x2="710" y2="480" stroke="#ca8a04" stroke-width="2.2" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
-  <rect x="820" y="480" width="390" height="245" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
-  <text x="1015" y="506" font-size="13.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">方案 B（联动实验室 STM32）：串口控云台</text>
-  <text x="1015" y="530" font-size="11.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#c2410c" text-anchor="middle" dominant-baseline="middle">config.py 设 ACTUATOR_TYPE = &quot;serial_mcu&quot;</text>
-  <rect x="845" y="550" width="340" height="36" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="1015.0" y="568.0" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">Pin8(TXD)→STM32_RX | Pin10(RXD)→STM32_TX | 共地</text>
-  <rect x="845" y="596" width="340" height="32" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="1015.0" y="612.0" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">或插 USB转TTL模块 (3.3V档) 连 STM32 (/dev/ttyUSB0)</text>
-  <text x="1015" y="646.575" font-size="11" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#1e293b" text-anchor="middle" dominant-baseline="middle">串口协议帧 (115200 bps)：</text>
-  <text x="1015" y="661.4250000000001" font-size="11" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#1e293b" text-anchor="middle" dominant-baseline="middle">#A,&lt;ry*100&gt;,&lt;rp*100&gt;,&lt;gy*100&gt;,&lt;gp*100&gt;,&lt;pause&gt;!</text>
-  <text x="1015" y="700" font-size="11" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#475569" text-anchor="middle" dominant-baseline="middle">使用 /dev/serial0 前需 raspi-config 关闭串口登录</text>
-  <line x1="1135" y1="324" x2="1135" y2="480" stroke="#ea580c" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-orange)"/>
-  <polyline points="1210,143 1250,143 1250,736 260,736 260,725" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,4" marker-end="url(#arrow-red)"/>
-  <text x="1248" y="422.9125" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">独立</text>
-  <text x="1248" y="437.08750000000003" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">5V</text>
-  <rect x="70" y="750" width="1140" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
-  <text x="640" y="766" font-size="11.5" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#334155" text-anchor="middle" dominant-baseline="middle">提示：5V 激光模组（红/绿）接独立 5V 电源与开关；所有设备（树莓派 Pin6、PCA9685/STM32、电源负极）必须共地！</text>
+  <rect x="0" y="0" width="1300" height="830" fill="#f8fafc"/>
+  <text x="650" y="30" font-size="21" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">树莓派 5 + OAK-D Pro W + PCA9685 + S20F(270°) 最终接线全景图</text>
+  <text x="650" y="56" font-size="12.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">⚠ 安全红线：40Pin 均为 3.3V；PCA9685 左端 VCC 接 Pin1(3.3V)，OE/V+ 悬空！4 个 270° 大舵机务必独立 5V 5A 供电并与树莓派共地！</text>
+  <rect x="60" y="84" width="355" height="112" rx="10" fill="#fef2f2" stroke="#dc2626" stroke-width="2.2"/>
+  <text x="237" y="108" font-size="14.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#991b1b" text-anchor="middle" dominant-baseline="middle">① 树莓派 Type-C 供电电源</text>
+  <text x="237" y="134" font-size="12" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#7f1d1d" text-anchor="middle" dominant-baseline="middle">Pi 5 需 5V⎓5A（Pi 4B 需 5V⎓3A）</text>
+  <text x="237" y="160" font-size="11.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">仅给主板与 OAK-D 供电，不带舵机动力</text>
+  <rect x="445" y="84" width="390" height="112" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.2"/>
+  <text x="640" y="108" font-size="14.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0369a1" text-anchor="middle" dominant-baseline="middle">② Luxonis OAK-D Pro W 全局相机</text>
+  <text x="640" y="134" font-size="12" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0c4a6e" text-anchor="middle" dominant-baseline="middle">USB-C 锁紧线 → 插树莓派【蓝色 USB 3.0 口】</text>
+  <text x="640" y="160" font-size="11.5" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0c4a6e" text-anchor="middle" dominant-baseline="middle">depthai 取中间彩摄 CAM_A（兼容 Picamera2/USB）</text>
+  <rect x="865" y="84" width="355" height="112" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="1042" y="108" font-size="14.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#166534" text-anchor="middle" dominant-baseline="middle">③ 独立 5V⎓5A 舵机动力电源</text>
+  <text x="1042" y="134" font-size="12" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#14532d" text-anchor="middle" dominant-baseline="middle">配 DC5.5*2.1 转螺丝端子母头（红+/黑-）</text>
+  <text x="1042" y="160" font-size="11.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">严禁接入 12V！严禁从树莓派 5V 排针带 S20F！</text>
+  <rect x="60" y="232" width="1160" height="168" rx="12" fill="#ffffff" stroke="#be123c" stroke-width="2.6"/>
+  <rect x="60" y="232" width="1160" height="36" rx="10" fill="#be123c" stroke="#be123c" stroke-width="1"/>
+  <text x="640" y="250" font-size="13.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">树莓派 Raspberry Pi 5 主控板（~/venv_23e：OpenCV 4.10 + depthai 3.x + ServoKit + gpiozero）</text>
+  <rect x="90" y="282" width="240" height="32" rx="6" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="210.0" y="298.0" font-size="11" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#991b1b" text-anchor="middle" dominant-baseline="middle">USB-C 5V 主板供电口</text>
+  <rect x="475" y="282" width="330" height="32" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="640.0" y="298.0" font-size="11" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#1e3a8a" text-anchor="middle" dominant-baseline="middle">蓝色 USB 3.0 接口（接 OAK-D Pro W）</text>
+  <rect x="865" y="282" width="325" height="32" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="1027.5" y="298.0" font-size="11" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">串口备用：Pin8(TX) / Pin10(RX) / ttyUSB0</text>
+  <line x1="210" y1="196" x2="210" y2="282" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow-red)"/>
+  <line x1="640" y1="196" x2="640" y2="282" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow-blue)"/>
+  <text x="640" y="332" font-size="12" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#334155" text-anchor="middle" dominant-baseline="middle">40Pin GPIO 排针（3.3V 逻辑电平；gpiozero 代码按 BCM 编号，括号外为物理引脚号）</text>
+  <rect x="85" y="354" width="345" height="34" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="257.5" y="371.0" font-size="10.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#166534" text-anchor="middle" dominant-baseline="middle">I2C: Pin1(3.3V) Pin3(SDA) Pin5(SCL) Pin6(GND)</text>
+  <rect x="445" y="354" width="245" height="34" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="567.5" y="371.0" font-size="10.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">按键: Pin11(BCM17) Pin13(BCM27)</text>
+  <rect x="705" y="354" width="265" height="34" rx="6" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="837.5" y="371.0" font-size="10.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#854d0e" text-anchor="middle" dominant-baseline="middle">报警: Pin15(BCM22) Pin16(BCM23)</text>
+  <rect x="985" y="354" width="205" height="34" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+  <text x="1087.5" y="371.0" font-size="10.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">Pin6/9/14/20 (GND 共地)</text>
+  <rect x="60" y="446" width="595" height="326" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2"/>
+  <text x="357" y="472" font-size="14" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#166534" text-anchor="middle" dominant-baseline="middle">方案 A（主力推荐）：PCA9685 (HW-170) + WHEELTEC S20F (270°)</text>
+  <text x="357" y="496" font-size="10.5" font-weight="700" font-family="'Consolas', 'Courier New', monospace" fill="#15803d" text-anchor="middle" dominant-baseline="middle">config.py: ACTUATOR_TYPE=&quot;pca9685&quot; | SERVO_RANGE_DEG=270.0 | SERVO_ZERO_DEG=135.0</text>
+  <rect x="80" y="514" width="555" height="42" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="357.5" y="528.9625" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">左端 6 针仅插 4 根：Pin1(3.3V)→VCC | Pin3→SDA | Pin5→SCL | Pin6→GND</text>
+  <text x="357.5" y="541.0375" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">（OE 与 V+ 排针悬空不插！绿色螺丝端子拧入独立 5V 5A 电源 +/-）</text>
+  <rect x="80" y="566" width="268" height="86" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="214.0" y="584.85" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#7f1d1d" text-anchor="middle" dominant-baseline="middle">CH0：红光云台 Yaw（底座）</text>
+  <text x="214.0" y="596.9250000000001" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#7f1d1d" text-anchor="middle" dominant-baseline="middle">线序：棕=GND / 红=V+ / 黄=PWM</text>
+  <text x="214.0" y="609.0" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#7f1d1d" text-anchor="middle" dominant-baseline="middle"></text>
+  <text x="214.0" y="621.075" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#7f1d1d" text-anchor="middle" dominant-baseline="middle">CH1：红光云台 Pitch（上支架）</text>
+  <text x="214.0" y="633.15" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#7f1d1d" text-anchor="middle" dominant-baseline="middle">线序：黑=GND / 红=V+ / 白=PWM</text>
+  <rect x="367" y="566" width="268" height="86" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="501.0" y="584.85" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#14532d" text-anchor="middle" dominant-baseline="middle">CH2：绿光云台 Yaw（第2套）</text>
+  <text x="501.0" y="596.9250000000001" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#14532d" text-anchor="middle" dominant-baseline="middle">线序：棕=GND / 红=V+ / 黄=PWM</text>
+  <text x="501.0" y="609.0" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#14532d" text-anchor="middle" dominant-baseline="middle"></text>
+  <text x="501.0" y="621.075" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#14532d" text-anchor="middle" dominant-baseline="middle">CH3：绿光云台 Pitch（第2套）</text>
+  <text x="501.0" y="633.15" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#14532d" text-anchor="middle" dominant-baseline="middle">线序：黑=GND / 红=V+ / 白=PWM</text>
+  <rect x="80" y="664" width="555" height="46" rx="6" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="357.5" y="680.9625" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#92400e" text-anchor="middle" dominant-baseline="middle">⚠ 单云台先调试：先只插 CH0/CH1 设好中位(135° / 1500μs)再拧紧 U 型金属支架</text>
+  <text x="357.5" y="693.0375" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#92400e" text-anchor="middle" dominant-baseline="middle">三色针对应：最上黄针=PWM信号 | 中红针=5V正极 | 最下黑针=GND负极</text>
+  <text x="357" y="742" font-size="11" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#1e293b" text-anchor="middle" dominant-baseline="middle">上机前先运行：sudo i2cdetect -y 1（应看到 40 地址，无 40 则查 SDA/SCL/VCC）</text>
+  <line x1="245" y1="388" x2="245" y2="446" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" marker-end="url(#arrow-green)"/>
+  <rect x="675" y="446" width="545" height="162" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2"/>
+  <text x="947" y="470" font-size="13.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">红光 / 绿光激光头独立供电与安装</text>
+  <rect x="695" y="490" width="505" height="48" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="947.5" y="507.9625" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#7f1d1d" text-anchor="middle" dominant-baseline="middle">🔴 红光：650nm &lt;5mW 可调焦玻璃镜 (5V 版)</text>
+  <text x="947.5" y="520.0375" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#7f1d1d" text-anchor="middle" dominant-baseline="middle">接独立 5V 电源（红正黑负），拧固前在 1m 处调焦把光斑缩到 ≤1cm</text>
+  <rect x="695" y="546" width="505" height="50" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="947.5" y="564.9625" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#14532d" text-anchor="middle" dominant-baseline="middle">🟢 绿光：532nm 5mW 点状 (3V 版 + 2节5号电池盒带开关)</text>
+  <text x="947.5" y="577.0375" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#14532d" text-anchor="middle" dominant-baseline="middle">禁止接 5V！尾部裸露小板+按钮用黑胶带压紧常亮并全包绝缘防碰金属架短路</text>
+  <rect x="675" y="622" width="545" height="150" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="947" y="644" font-size="13" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">可选外设：声光报警 / 实体按键 / STM32 串口备用</text>
+  <rect x="695" y="664" width="248" height="52" rx="6" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="819.0" y="678.5" font-size="10" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">按键(可选)：Pin11/13 + GND</text>
+  <text x="819.0" y="690.0" font-size="10" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">有源蜂鸣器：Pin16 + 3.3V/GND</text>
+  <text x="819.0" y="701.5" font-size="10" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#5b21b6" text-anchor="middle" dominant-baseline="middle">LED(串330Ω)：Pin15 + GND</text>
+  <rect x="955" y="664" width="245" height="52" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="1077.5" y="678.5" font-size="10" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">方案B(STM32下位机备用)：</text>
+  <text x="1077.5" y="690.0" font-size="10" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">Pin8(TX)→RX / Pin10(RX)→TX</text>
+  <text x="1077.5" y="701.5" font-size="10" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#9a3412" text-anchor="middle" dominant-baseline="middle">ACTUATOR_TYPE=&quot;serial_mcu&quot;</text>
+  <text x="947" y="742" font-size="10.5" font-weight="400" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#475569" text-anchor="middle" dominant-baseline="middle">平时用电脑键鼠控制可先留 USE_PHYSICAL_GPIO = False，接了蜂鸣器再改 True</text>
+  <line x1="565" y1="388" x2="720" y2="622" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow-purple)"/>
+  <polyline points="1190,298 1234,298 1234,690 1220,690" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="4,4" marker-end="url(#arrow-orange)"/>
+  <polyline points="1220,140 1254,140 1254,784 357,784 357,772" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arrow-red)"/>
+  <polyline points="1254,514 1220,514" fill="none" stroke="#dc2626" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6,4" marker-end="url(#arrow-red)"/>
+  <text x="1276" y="395.825" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">独立</text>
+  <text x="1276" y="410.0" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">5V</text>
+  <text x="1276" y="424.175" font-size="10.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#dc2626" text-anchor="middle" dominant-baseline="middle">5A</text>
+  <rect x="60" y="792" width="1160" height="30" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="640" y="807" font-size="11.5" font-weight="700" font-family="'Microsoft YaHei', 'SimHei', 'PingFang SC', 'Noto Sans CJK SC', sans-serif" fill="#0f172a" text-anchor="middle" dominant-baseline="middle">共地必查：树莓派 Pin6(GND) — PCA9685(GND) — 独立 5V 5A 电源负极(-) 必须全部连通！</text>
 </svg>

@@ -54,7 +54,7 @@ class MockActuator(DualGimbalActuator):
 
 
 class PCA9685Actuator(DualGimbalActuator):
-    """使用 Adafruit ServoKit 通过 I2C 控制 PCA9685 上的 4 路 PWM 舵机。"""
+    """使用 Adafruit ServoKit 通过 I2C 控制 PCA9685 上的 4 路 PWM 舵机（支持 180°/270°）。"""
 
     def __init__(self, cfg):
         super().__init__(cfg.MAX_YAW_DEG, cfg.MAX_PITCH_DEG)
@@ -62,6 +62,7 @@ class PCA9685Actuator(DualGimbalActuator):
 
         self.kit = ServoKit(channels=16)
         self.cfg = cfg
+        self.actuation_range = float(getattr(cfg, "SERVO_RANGE_DEG", 180.0))
         self.channels = {
             "red_yaw": cfg.PCA_CH_RED_YAW,
             "red_pitch": cfg.PCA_CH_RED_PITCH,
@@ -72,11 +73,12 @@ class PCA9685Actuator(DualGimbalActuator):
             self.kit.servo[ch].set_pulse_width_range(
                 cfg.SERVO_MIN_PULSE_US, cfg.SERVO_MAX_PULSE_US
             )
+            self.kit.servo[ch].actuation_range = self.actuation_range
         self._apply()
 
     def _write_axis(self, name, rel_deg):
         abs_deg = self.cfg.SERVO_ZERO_DEG[name] + self.cfg.SERVO_DIR[name] * rel_deg
-        self.kit.servo[self.channels[name]].angle = clamp(abs_deg, 0.0, 180.0)
+        self.kit.servo[self.channels[name]].angle = clamp(abs_deg, 0.0, self.actuation_range)
 
     def _apply(self):
         self._write_axis("red_yaw", self.red_angles[0])

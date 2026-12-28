@@ -36,17 +36,19 @@ SHOW_GUI = True
 ACTUATOR_TYPE = "mock"
 SIMULATE_MOCK_LASERS = True   # mock 模式下在画面中投影虚拟红绿激光斑，无云台也能看完整跟踪动画
 
-# --- PCA9685 通道与舵机零位配置 ---
+# --- PCA9685 通道与舵机零位配置（当前默认适配 WHEELTEC S20F 270° 数字舵机） ---
 PCA_CH_RED_YAW = 0
 PCA_CH_RED_PITCH = 1
 PCA_CH_GREEN_YAW = 2
 PCA_CH_GREEN_PITCH = 3
 
+# 270° 舵机量程设为 270.0（中位 135.0°）；若换成普通 180° 舵机则改为 180.0（中位 90.0°）
+SERVO_RANGE_DEG = 270.0
 SERVO_ZERO_DEG = {
-    "red_yaw": 90.0,
-    "red_pitch": 90.0,
-    "green_yaw": 90.0,
-    "green_pitch": 90.0,
+    "red_yaw": 135.0,
+    "red_pitch": 135.0,
+    "green_yaw": 135.0,
+    "green_pitch": 135.0,
 }
 SERVO_DIR = {
     "red_yaw": 1.0,
